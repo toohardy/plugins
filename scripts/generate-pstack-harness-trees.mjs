@@ -35,7 +35,7 @@ These folders are generated from \`pstack/skills\`, \`pstack/agents\`, \`pstack/
 
 Cursor uses \`pstack/\` directly. Claude Code installs \`claude-code/\`, and GitHub Copilot installs \`copilot/\`. Each tree has only its own adapter from \`pstack/docs/harness\`, and the Copilot tree also has its agents in \`com.github.copilot/agents/\`. The trees leave out the rest of \`pstack/\`, such as \`pstack/automations\` and \`pstack/assets\`. A relative link to a pstack file that a tree leaves out points at that file on GitHub \`main\` instead.
 
-The same command writes \`${MIRROR}\`, which copies \`${MARKETPLACE}\` with pstack pointing at \`copilot/\`. Copilot reads it first.
+The same command writes \`${MIRROR}\`, which copies \`${MARKETPLACE}\` with pstack pointing at \`copilot/\` and adds cursor-team-kit from \`harness/cursor-team-kit/copilot/\`. Copilot reads it first.
 
 After editing those sources, run \`${COMMAND}\` from the repository root and commit the result.
 `;
@@ -180,6 +180,9 @@ function mirror() {
     process.exit(1);
   }
   const plugins = marketplace.plugins.map((entry) => (entry.source === from ? { ...entry, source: "./harness/pstack/copilot" } : entry));
+  // Copilot-only: scripts/generate-cursor-team-kit-copilot.mjs writes this tree, and the Claude Code marketplace does not list the kit.
+  const kit = JSON.parse(readFileSync(join(ROOT, "cursor-team-kit", ".cursor-plugin", "plugin.json"), "utf8"));
+  plugins.push({ name: kit.name, source: "./harness/cursor-team-kit/copilot", description: kit.description });
   return { bytes: Buffer.from(`${JSON.stringify({ ...marketplace, plugins }, null, 2)}\n`), executable: false };
 }
 
