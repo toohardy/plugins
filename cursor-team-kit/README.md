@@ -13,7 +13,7 @@ Internal-style workflows for CI, code review, shipping, and test reliability. Th
 Install the kit in GitHub Copilot CLI or the GitHub Copilot app:
 
 ```bash
-copilot plugin marketplace add toohardy/plugins
+copilot plugin marketplace add cursor/plugins
 copilot plugin install cursor-team-kit@cursor-plugins
 ```
 
