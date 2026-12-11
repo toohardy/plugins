@@ -9,6 +9,7 @@ on:
       - "**/plugin.json"
       - "schemas/**"
       - "pstack/**"
+      - "cursor-team-kit/**"
       - "harness/**"
       - "scripts/**"
       - ".github/workflows/validate-plugins.yml"
@@ -31,6 +32,9 @@ jobs:
 
       - name: Check generated pstack harness trees
         run: node scripts/generate-pstack-harness-trees.mjs --check
+
+      - name: Check generated cursor-team-kit Copilot tree
+        run: node scripts/generate-cursor-team-kit-copilot.mjs --check
 
       - name: Test pstack skill scripts
         run: node --disable-warning=ExperimentalWarning --test pstack/skills/*/scripts/test/*.test.ts
