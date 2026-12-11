@@ -8,7 +8,9 @@ disable-model-invocation: true
 ---
 # How to make a bot UI
 
-In GitHub Copilot, read [the GitHub Copilot adapter](../../docs/harness/copilot.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to GitHub Copilot.
+GitHub Copilot cannot run some steps here. When you reach one, put its line in your reply and go on. Do not stop, ask, or retry.
+
+- Skipped in GitHub Copilot: creating the webhook routine with `update_state`, copying its URL and sender key from the Routines panel, the secret-request card, and the webhook wake. GitHub Copilot has no webhook routines or secret-request cards. Build and host the page with `<webhook-url>` and `<sender-key>` placeholders in the server config, and name both in your reply.
 
 Build a page the user clicks. A server on this computer POSTs JSON to a webhook routine. The bot wakes with that JSON. Keep the sender key on the server. Do not put the sender key in the browser, in chat, or in this skill.
 

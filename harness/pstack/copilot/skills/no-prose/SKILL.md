@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # No prose
 
-In GitHub Copilot, read [the GitHub Copilot adapter](../../docs/harness/copilot.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to GitHub Copilot.
+A pstack skill named here as **<name>** or `/<name>` lives at `../<name>/SKILL.md`, relative to this file. To run one, read its file with `view` and follow it.
 
 Audit unstructured agent-facing text in scope, replace enforceable rules with executable code, types, lints, or tests, and keep only prose that proves its value under blinded ablation.
 
@@ -14,7 +14,7 @@ Scope defaults to the repository root, or to the directories and files the calle
 
 ## 1. Inventory and classify
 
-List every unstructured agent-facing file in scope, including `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/**`, `.cursor/skills/**`, and architecture or spec docs. For multi-file audits, record each file's byte size and total bytes before and after edits. Classify each individual claim, not just whole files, into restates code or types, mechanically enforceable, or irreducible judgment call.
+List every unstructured agent-facing file in scope, including `AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, `.github/instructions/**`, `.github/skills/**`, and architecture or spec docs. For multi-file audits, record each file's byte size and total bytes before and after edits. Classify each individual claim, not just whole files, into restates code or types, mechanically enforceable, or irreducible judgment call.
 
 ## 2. Enforce first and delete dead prose
 

@@ -1,5 +1,7 @@
 ### Trace forensics
 
+A pstack skill named here as **<name>** or `/<name>` lives at `../../<name>/SKILL.md`, relative to this file. To run one, read its file with `view` and follow it.
+
 **You own the diagnosis from the artifact.**
 
 Distinct from **Runtime forensics**, which instruments the live process. Here the capture already exists. The artifact is a fixed dataset, read it, don't re-run it. Keep tooling generic: a DevTools or trace parser for cpuprofile and `.json.gz`, a text editor for a spindump, your heap tooling for a heapsnapshot.

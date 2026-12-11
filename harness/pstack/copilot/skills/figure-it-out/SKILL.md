@@ -6,13 +6,13 @@ disable-model-invocation: true
 
 # Figure it out
 
-In GitHub Copilot, read [the GitHub Copilot adapter](../../docs/harness/copilot.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to GitHub Copilot.
+A pstack skill named here as **<name>** or `/<name>` lives at `../<name>/SKILL.md`, and a **<name>** principle at `../principle-<name>/SKILL.md`, relative to this file. To run or apply one, read its file with `view` and follow it.
 
 When the task matches no playbook, design one. The deliverable before any code is the workflow itself: a sequence of phases that scales rigor to the task, runs the scientific method, and leaves a decision trail a human can audit after stepping away.
 
 ## Start
 
-Open a todolist whose first item is to read the Principles section of the **poteto-mode** skill. Then add the phases below as todos.
+Insert rows into the `todos` table with the `sql` tool. The first row is to read the Principles section of the **poteto-mode** skill. Then add the phases below as rows, and update each row's `status` as you go.
 
 ## Phase A: Frame
 
@@ -33,7 +33,7 @@ Decompose into atomic, independently-landable units. Sequence riskiest-unknown-f
 - Decide what fans out. Parallelize only across seams, and give each worker its own worktree or branch (the **separate-before-serializing-shared-state** principle skill). Don't over-fan. Pick each subagent's reasoning level for the job, per the Subagents section of the **poteto-mode** skill.
 - Write the designed phase list down. That list is what the human reviews.
 
-Then execute the design. Add its steps to the todolist as concrete items between the Phase C and Phase D entries. Run each under the Phase C loop discipline, and weave the Phase D log through them, a row as each step lands, rather than saving the whole trail for the end.
+Then execute the design. Add its steps to the `todos` table as concrete rows between the Phase C and Phase D rows. Run each under the Phase C loop discipline, and weave the Phase D log through them, a row as each step lands, rather than saving the whole trail for the end.
 
 ## Phase C: Run the loop
 

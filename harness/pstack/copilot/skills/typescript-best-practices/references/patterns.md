@@ -1,5 +1,7 @@
 # TypeScript patterns
 
+A **<name>** principle named here lives at `../../principle-<name>/SKILL.md`, relative to this file. To apply one, read its file with `view` and follow it.
+
 Code examples for each rule in `SKILL.md`. The underlying principles are language-agnostic. See the **type-system-discipline** and **boundary-discipline** principle skills.
 
 ## Branded types

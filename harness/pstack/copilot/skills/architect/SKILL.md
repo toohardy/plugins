@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Architect
 
-In GitHub Copilot, read [the GitHub Copilot adapter](../../docs/harness/copilot.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to GitHub Copilot.
+A pstack skill named here as **<name>** or `/<name>` lives at `../<name>/SKILL.md`, relative to this file. To run one, read its file with `view` and follow it.
 
 Before writing code, trace every system the change touches, then sketch two different shapes for it (types, signatures, module boundaries) and pick the one where each piece of state has one owner, each task has one way to do it, and callers need to know least. Redesign instead of patching if workarounds repeat.
 

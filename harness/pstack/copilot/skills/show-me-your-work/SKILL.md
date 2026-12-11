@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Show me your work
 
-In GitHub Copilot, read [the GitHub Copilot adapter](../../docs/harness/copilot.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to GitHub Copilot.
+A pstack skill named here as **<name>** or `/<name>` lives at `../<name>/SKILL.md`, and a **<name>** principle at `../principle-<name>/SKILL.md`, relative to this file. To run or apply one, read its file with `view` and follow it.
 
 Keep one canonical log.
 
@@ -56,7 +56,7 @@ Commit it only when the work is ambitious enough that a reviewer needs the trail
 
 ## Audit the log against the transcript
 
-At the end of the run, before handing back, check the log told the truth. Read this run's transcript under the active workspace's `agent-transcripts/` directory (the system prompt names the path). Don't glob across `~/.cursor/projects/*/`. That reads unrelated private chats. Walk this run's rows against what actually happened. Each stretch of them begins at one of this run's `start` rows, or at the first row if this run created the log, and ends at the next `start` row of another run:
+At the end of the run, before handing back, check the log told the truth. Read this run's transcript, `events.jsonl` in the current session's folder (the "Session folder" path in your context). Don't read other folders under `~/.copilot/session-state/`. That reads unrelated private chats. Walk this run's rows against what actually happened. Each stretch of them begins at one of this run's `start` rows, or at the first row if this run created the log, and ends at the next `start` row of another run:
 
 - Check that every row maps to a real decision or action.
 - Check that each row's evidence resolves and shows what the row claims.

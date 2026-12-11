@@ -1,5 +1,7 @@
 ### Multi-phase or multi-PR plan
 
+A **<name>** principle named here lives at `../../principle-<name>/SKILL.md`, relative to this file. To apply one, read its file with `view` and follow it.
+
 **You own the plan, not the code. The plan is a checklist an owner runs box by box and the operator audits from the evidence.** The plan is the deliverable. Do not implement.
 
 1. When the change is one or two files with an obvious approach, skip the plan. Say so and stop.

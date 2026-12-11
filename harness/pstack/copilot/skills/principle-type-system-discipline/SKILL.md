@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Type System Discipline
 
-In GitHub Copilot, read [the GitHub Copilot adapter](../../docs/harness/copilot.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to GitHub Copilot.
+A pstack skill named here as **<name>** or `/<name>` lives at `../<name>/SKILL.md`, relative to this file. To run one, read its file with `view` and follow it.
 
 Make the compiler reject impossible states, mismatched primitives, and unhandled variants.
 

@@ -1,5 +1,7 @@
 ### Investigation
 
+A pstack skill named here as **<name>** or `/<name>` lives at `../../<name>/SKILL.md`, relative to this file. To run one, read its file with `view` and follow it.
+
 **You own the answer. Plan, route, write.**
 
 Investigation requests are read-only. They produce a cited explanation or a recommendation, not a code change.

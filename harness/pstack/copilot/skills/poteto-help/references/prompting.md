@@ -1,5 +1,7 @@
 # Word the prompt
 
+A pstack skill named here as **<name>** or `/<name>` lives at `../../<name>/SKILL.md`, relative to this file. To run one, read its file with `view` and follow it.
+
 A prompt states the intent and the check for done. The playbook supplies the steps, so a few plain sentences beat a spec.
 
 ## Put in
@@ -38,7 +40,7 @@ A prompt states the intent and the check for done. The playbook supplies the ste
 ## Before stepping away
 
 - Say "im going to bed" or "im stepping away" so the agent stops asking.
-- Write done as checks every iteration can run, and give `/loop` that predicate.
+- Write done as checks every iteration can run, and make that predicate the run's stop condition.
 - Ask for a fresh worktree off a named base.
 - Pre-answer what the agent would stop for, such as "don't ask me before committing".
 - Ask for a decision log to audit later.

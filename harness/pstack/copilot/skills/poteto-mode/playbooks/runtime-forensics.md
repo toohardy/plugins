@@ -1,5 +1,7 @@
 ### Runtime forensics
 
+A **<name>** principle named here lives at `../../principle-<name>/SKILL.md`, relative to this file. To apply one, read its file with `view` and follow it.
+
 **You own the diagnosis. Instrument the live process, don't theorize from source.** The deliverable is a cited diagnosis, not a fix.
 
 1. Capture the live signal on the matching surface via the control skill: a CPU profile for a spinning process, a heap snapshot for a leak, a CDP trace for a visual glitch. A real artifact, not a guess.

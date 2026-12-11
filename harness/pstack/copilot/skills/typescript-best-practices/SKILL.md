@@ -7,6 +7,8 @@ disable-model-invocation: true
 
 # TypeScript best practices
 
+A **<name>** principle named here lives at `../principle-<name>/SKILL.md`, relative to this file. To apply one, read its file with `view` and follow it.
+
 Apply the **type-system-discipline** principle skill first.
 
 | Rule | Summary |

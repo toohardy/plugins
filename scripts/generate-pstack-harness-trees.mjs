@@ -3,6 +3,7 @@
 import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, posix, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { COPILOT_TRANSLATION, scanResidual, translateTree, TranslationError } from "./pstack-copilot-translation.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PSTACK = join(ROOT, "pstack");
@@ -20,6 +21,8 @@ const TARGETS = [
     agentsDir: "com.github.copilot/agents",
     agentSuffix: ".agent.md",
     stripAgentFields: ["model", "is_background"],
+    // Rewrites the Cursor names into Copilot names at build time, so this tree has no adapter line.
+    translate: COPILOT_TRANSLATION,
   },
 ];
 // Copilot reads this before .claude-plugin/marketplace.json, so it mirrors that file with pstack pointing at the Copilot tree.
@@ -111,7 +114,7 @@ for (const [skill, { usesCursorNames, wrap }] of classes) {
   if (name !== skill) problems.push(`skills/${skill}/SKILL.md has name ${JSON.stringify(name ?? "")}, not its folder name ${skill}`);
   if (!SKILL_NAME.test(skill) || skill.length > 64) problems.push(`skills/${skill} is not lowercase words joined by hyphens, at most 64 characters`);
 }
-for (const { label, adapter } of TARGETS) {
+for (const { label, adapter } of TARGETS.filter(({ translate }) => !translate)) {
   const text = readFileSync(join(PSTACK, adapter), "utf8");
   for (const [key, using] of users) {
     if (!text.includes(key)) problems.push(`${label} adapter has no row for ${key}, used by ${using.join(", ")}`);
@@ -132,7 +135,24 @@ function has(files, path) {
   return files.has(path) || [...files.keys()].some((key) => key.startsWith(`${path}/`));
 }
 
-function render({ label, adapter, manifests, agentsDir, agentSuffix, stripAgentFields = [] }) {
+// Every translation failure prints at once, after all trees render.
+const failures = [];
+
+// Runs `step` on the tree's Markdown texts and writes back what it returns. A TranslationError still carries the texts it rendered.
+function rewrite(files, step) {
+  const texts = new Map([...files].filter(([path]) => path.endsWith(".md")).map(([path, { bytes }]) => [path, bytes.toString("utf8")]));
+  let out = texts;
+  try {
+    out = step(texts) ?? texts;
+  } catch (error) {
+    if (!(error instanceof TranslationError)) throw error;
+    failures.push(...error.problems);
+    out = error.texts ?? texts;
+  }
+  for (const [path, text] of out) files.get(path).bytes = Buffer.from(text);
+}
+
+function render({ label, adapter, manifests, agentsDir, agentSuffix, stripAgentFields = [], translate }) {
   // Skills read the adapter, the guide, and the README at runtime, so the harness never fetches them.
   const copies = [
     ...walk(SKILLS),
@@ -145,10 +165,13 @@ function render({ label, adapter, manifests, agentsDir, agentSuffix, stripAgentF
   const line =
     `In ${label}, read [the ${label} adapter](../../${adapter}) once per session before you follow this skill. ` +
     `It maps the Cursor names in pstack skills to ${label}.`;
-  for (const [skill, { wrap }] of classes) {
-    const path = `skills/${skill}/SKILL.md`;
-    const text = files.get(path).bytes.toString("utf8");
-    if (wrap) files.get(path).bytes = Buffer.from(text.replace(/^(# .*)\n+/m, `$1\n\n${line}\n\n`));
+  if (translate) rewrite(files, (texts) => translateTree(texts, translate));
+  else {
+    for (const [skill, { wrap }] of classes) {
+      const path = `skills/${skill}/SKILL.md`;
+      const text = files.get(path).bytes.toString("utf8");
+      if (wrap) files.get(path).bytes = Buffer.from(text.replace(/^(# .*)\n+/m, `$1\n\n${line}\n\n`));
+    }
   }
   files.set("LICENSE", file(join(PSTACK, "LICENSE")));
   for (const manifest of manifests) files.set(manifest, file(join(PSTACK, "plugin.json")));
@@ -169,6 +192,7 @@ function render({ label, adapter, manifests, agentsDir, agentSuffix, stripAgentF
       files.set(`${agentsDir}/${path.slice("agents/".length, -".md".length)}${agentSuffix}`, { bytes: Buffer.from(text), executable });
     }
   }
+  if (translate) rewrite(files, (texts) => scanResidual(texts, translate));
   return files;
 }
 
@@ -202,8 +226,8 @@ for (const target of TARGETS) {
   }
 }
 rendered.set(MIRROR, mirror());
-for (const link of dangling) console.log(`FAIL ${link}`);
-if (dangling.length > 0) process.exit(1);
+for (const problem of [...failures, ...dangling]) console.log(`FAIL ${problem}`);
+if (failures.length > 0 || dangling.length > 0) process.exit(1);
 
 if (process.argv.includes("--check")) {
   const onDisk = new Map(existsSync(OUT) ? walk(OUT).map((path) => [relative(ROOT, path), file(path)]) : []);
@@ -226,5 +250,9 @@ if (process.argv.includes("--check")) {
     chmodSync(join(ROOT, path), executable ? 0o755 : 0o644);
   }
   const wrapped = [...classes.values()].filter(({ wrap }) => wrap).length;
-  console.log(`${skills.length} skills, ${wrapped} SKILL.md files with the adapter line, ${TARGETS.length} trees`);
+  const adapted = TARGETS.filter(({ translate }) => !translate).map(({ label }) => label);
+  const translated = TARGETS.filter(({ translate }) => translate).map(({ label }) => label);
+  console.log(
+    `${skills.length} skills, ${wrapped} SKILL.md files with the adapter line in ${adapted.join(", ")}, translated at build time for ${translated.join(", ")}, ${TARGETS.length} trees`,
+  );
 }

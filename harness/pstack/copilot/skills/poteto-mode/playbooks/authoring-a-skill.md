@@ -1,8 +1,10 @@
 ### Authoring or modifying a skill
 
+A **<name>** principle named here lives at `../../principle-<name>/SKILL.md`, relative to this file. To apply one, read its file with `view` and follow it.
+
 **You own the skill's voice.**
 
-1. Use the **create-skill** skill (Cursor's built-in for authoring SKILL.md files).
+1. Write the skill as a `SKILL.md` in the Agent Skills format: YAML frontmatter with a `name` that matches its folder and a `description`, then the body.
 2. Validate the skill: frontmatter has `name` and `description`, referenced files exist, cross-skill links resolve.
 3. Test cases if structural. Skip if subjective.
 4. Run **Opening a PR**.
