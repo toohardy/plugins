@@ -8,6 +8,19 @@ Internal-style workflows for CI, code review, shipping, and test reliability. Th
 /add-plugin cursor-team-kit
 ```
 
+## GitHub Copilot
+
+Install the kit in GitHub Copilot CLI or the GitHub Copilot app:
+
+```bash
+copilot plugin marketplace add toohardy/plugins
+copilot plugin install cursor-team-kit@cursor-plugins
+```
+
+Skip the first command if you already added the marketplace. Copilot names the agents `cursor-team-kit:ci-watcher` and `cursor-team-kit:thermo-nuclear-code-quality-review`.
+
+`scripts/generate-cursor-team-kit-copilot.mjs` generates the Copilot build from `cursor-team-kit/` into `harness/cursor-team-kit/copilot/`. It replaces Cursor-only text with Copilot text. After you edit the kit, run `node scripts/generate-cursor-team-kit-copilot.mjs` from the repository root and commit the result.
+
 ## Components
 
 ### Skills
