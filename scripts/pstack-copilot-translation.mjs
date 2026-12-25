@@ -302,7 +302,7 @@ export const ANCHORED_RULES = [
   {
     name: "poteto-mode-parent-model",
     file: "skills/poteto-mode/SKILL.md",
-    find: "so omit `model` and spawn `generalPurpose`, because `poteto-agent` defaults to Opus 5.5.",
+    find: "so omit `model` and spawn `generalPurpose`, because `poteto-agent` defaults to Opus 5.6.",
     replace: "so omit `model` and spawn `general-purpose`.",
   },
   {
@@ -320,7 +320,7 @@ export const ANCHORED_RULES = [
   {
     name: "poteto-mode-fast",
     file: "skills/poteto-mode/SKILL.md",
-    find: " Opus 5.5 always runs its `-fast` slug.",
+    find: " Opus 5.6 always runs its `-fast` slug.",
     replace: "",
   },
   {
@@ -506,7 +506,7 @@ export const ANCHORED_RULES = [
   {
     name: "setup-fast",
     file: "skills/setup-pstack/SKILL.md",
-    find: " Opus 5.5 always runs its `-fast` slug, so every Opus 5.5 value ends in `-fast`. Fable 5.2 and Gemini have no fast slug, so never write one. Gemini 4 Neon slugs run from `low` to `xhigh` with no `max` or `fast` slug, so its seat runs at `gemini-4-neon-xhigh`, its top slug. A Gemini 4 Neon entry in a panel role takes its own target,",
+    find: " Opus 5.6 always runs its `-fast` slug, so every Opus 5.6 value ends in `-fast`. Fable 5.2 and Gemini have no fast slug, so never write one. Gemini 4 Neon slugs run from `low` to `xhigh` with no `max` or `fast` slug, so its seat runs at `gemini-4-neon-xhigh`, its top slug. A Gemini 4 Neon entry in a panel role takes its own target,",
     replace:
       " Never write `fast` or `max`. Gemini 4 Neon runs from `low` to `xhigh`, so the Gemini seat runs at `gemini-4-neon-xhigh`, its top level. In a panel role, the Gemini seat is the last Gemini 4 Neon entry, and it takes its own target,",
   },

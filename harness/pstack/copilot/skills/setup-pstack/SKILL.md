@@ -25,7 +25,7 @@ A block without the `# defaults: 3` line comes from an older setup. That setup w
 
 - An `arena cross-judge pool` list of exactly one `claude-opus-*` entry and two `gemini-4-neon` entries, in any order, takes the role's step 5 list. The two Gemini entries are one vendor, so the second could judge only where the first also could.
 - A `# budget: unlimited` line becomes `large`, because no role runs above `xhigh`.
-- If the block has no `# defaults: 2` line either, an old model is one that matches `grok-*`. An old model in `feature, refactoring`, `bug-fix`, `perf-issue`, `hillclimb`, or `swarm workers` takes the role's step 5 default. In a panel role (`arena runners`, `arena cross-judge pool`, `interrogate reviewers`), a list of exactly one `claude-opus-*` entry and one old model, in either order, takes the role's step 5 list. In any other list, each old model becomes `claude-opus-5.5 high`.
+- If the block has no `# defaults: 2` line either, an old model is one that matches `grok-*`. An old model in `feature, refactoring`, `bug-fix`, `perf-issue`, `hillclimb`, or `swarm workers` takes the role's step 5 default. In a panel role (`arena runners`, `arena cross-judge pool`, `interrogate reviewers`), a list of exactly one `claude-opus-*` entry and one old model, in either order, takes the role's step 5 list. In any other list, each old model becomes `claude-opus-5.6 high`.
 
 Every other value is the user's choice and stays, including an old model in any other role and every `inherit-parent` or `auto` value. Tell the user which values you replaced.
 
@@ -37,7 +37,7 @@ Every other value is the user's choice and stays, including an old model in any 
 - `medium — high reasoning`
 - `small — medium reasoning`
 
-**(b) Apply it.** Build the working table from the skill defaults, and on a re-run keep any role you changed by family, list, or alias (`inherit-parent`, `auto`). Families are the ones Phase A of the **arena** skill defines. Each role has a target effort, which is its default's effort moved by the budget. `large` keeps it, `medium` lowers it one step, and `small` lowers it two steps, on the ladder `xhigh` > `high` > `medium` > `low`. No role runs above `xhigh`, and a target at the bottom of the ladder stays there. Most defaults are at `xhigh`, and each budget label names where those land. Set the effort of every real model in the role, panel entries included, to the role's target. The effort is the last token. If the result is not detected, use the same family's detected model with the highest effort at or below the target, else mark the role as needing a choice. `inherit-parent` and `auto` do not change. So `medium` turns `claude-opus-5.5 xhigh` into `claude-opus-5.5 high` and `claude-opus-5.5 high` into `claude-opus-5.5 medium`, and `small` turns them into `claude-opus-5.5 medium` and `claude-opus-5.5 low`. Never write `fast` or `max`. Gemini 4 Neon runs from `low` to `xhigh`, so the Gemini seat runs at `gemini-4-neon xhigh`, its top level. In a panel role, the Gemini seat is the last Gemini 4 Neon entry, and it takes its own target, `xhigh` moved by the budget, so `large` keeps `gemini-4-neon xhigh`, `medium` writes `gemini-4-neon high`, and `small` writes `gemini-4-neon medium`.
+**(b) Apply it.** Build the working table from the skill defaults, and on a re-run keep any role you changed by family, list, or alias (`inherit-parent`, `auto`). Families are the ones Phase A of the **arena** skill defines. Each role has a target effort, which is its default's effort moved by the budget. `large` keeps it, `medium` lowers it one step, and `small` lowers it two steps, on the ladder `xhigh` > `high` > `medium` > `low`. No role runs above `xhigh`, and a target at the bottom of the ladder stays there. Most defaults are at `xhigh`, and each budget label names where those land. Set the effort of every real model in the role, panel entries included, to the role's target. The effort is the last token. If the result is not detected, use the same family's detected model with the highest effort at or below the target, else mark the role as needing a choice. `inherit-parent` and `auto` do not change. So `medium` turns `claude-opus-5.6 xhigh` into `claude-opus-5.6 high` and `claude-opus-5.6 high` into `claude-opus-5.6 medium`, and `small` turns them into `claude-opus-5.6 medium` and `claude-opus-5.6 low`. Never write `fast` or `max`. Gemini 4 Neon runs from `low` to `xhigh`, so the Gemini seat runs at `gemini-4-neon xhigh`, its top level. In a panel role, the Gemini seat is the last Gemini 4 Neon entry, and it takes its own target, `xhigh` moved by the budget, so `large` keeps `gemini-4-neon xhigh`, `medium` writes `gemini-4-neon high`, and `small` writes `gemini-4-neon medium`.
 
 **(c) Show the roles and confirm.** Show every role with its model, marking any real model not in the detected set as needing a choice. Also list each line step 2 dropped. Ask whether to accept as-is or change specific roles, offering the detected models at `xhigh` or below plus `inherit-parent` and `auto` (both mean: this role runs on the parent chat model, which is how Auto users stay on Auto) as the options. Prefer `ask_user` over free text. For panel roles (arena runners, interrogate reviewers) the value is a list, and one subagent runs per entry, alias entries included, so the list length sets the count. `arena cross-judge pool` is also a list, but Arena runs one judge. It tries only values from a vendor other than the parent's, in list order, so order it by preference. An `inherit-parent` or `auto` value never judges. `swarm workers` is the default model for every worker unless a race or comparison assigns another model per arm.
 
@@ -56,15 +56,15 @@ Write the block in `~/.copilot/copilot-instructions.md`, or `$COPILOT_HOME/copil
 # `inherit-parent` or `auto` as a value: the role runs on the parent chat model (omit the `task` call's `model` and spawn `general-purpose`). Alias entries in a panel list still count toward its fan-out.
 # defaults: 3
 # budget: large (xhigh)
-feature, refactoring: claude-opus-5.5 xhigh
-bug-fix: claude-opus-5.5 xhigh
-perf-issue: claude-opus-5.5 xhigh
-hillclimb: claude-opus-5.5 xhigh
-judgment and prose: claude-opus-5.5 xhigh
-arena runners: gemini-4-neon high, claude-opus-5.5 high, gemini-4-neon xhigh
-arena cross-judge pool: claude-opus-5.5 high, gemini-4-neon xhigh
-swarm workers: claude-opus-5.5 high
-interrogate reviewers: gemini-4-neon high, claude-opus-5.5 high, gemini-4-neon xhigh
+feature, refactoring: claude-opus-5.6 xhigh
+bug-fix: claude-opus-5.6 xhigh
+perf-issue: claude-opus-5.6 xhigh
+hillclimb: claude-opus-5.6 xhigh
+judgment and prose: claude-opus-5.6 xhigh
+arena runners: gemini-4-neon high, claude-opus-5.6 high, gemini-4-neon xhigh
+arena cross-judge pool: claude-opus-5.6 high, gemini-4-neon xhigh
+swarm workers: claude-opus-5.6 high
+interrogate reviewers: gemini-4-neon high, claude-opus-5.6 high, gemini-4-neon xhigh
 <!-- pstack-models:end -->
 ```
 
